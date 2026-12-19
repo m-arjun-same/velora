@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA — The Art of Celebrating</title>
+<meta name="description" content="VELORA. Luxury sparkling celebration drink. Ivory, champagne gold, blush. The art of celebrating.">
+<meta property="og:title" content="VELORA — The Art of Celebrating"><meta property="og:description" content="Extraordinary celebrations. Timeless elegance.">
+<meta property="og:image" content="https://m-arjun-same.github.io/velora/assets/hero1.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:#f7f1e8;color:#2b2118;font-family:Jost,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;font-weight:400}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;color:#fff;mix-blend-mode:difference}
+nav .brand{letter-spacing:.45em;font-size:18px}nav a{color:inherit;text-decoration:none;letter-spacing:.25em;font-size:12px;text-transform:uppercase}
+.hero{height:100svh;position:relative;overflow:hidden;background:#1c140d}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.25),transparent 40%,rgba(20,12,6,.55))}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff;padding:0 20px 9vh}
+.eyebrow{letter-spacing:.4em;text-transform:uppercase;font-size:11px}
+.hero h1{font-size:clamp(64px,14vw,190px);line-height:.9;letter-spacing:.08em}
+.hero p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,3vw,34px)}
+.btn{display:inline-block;margin-top:26px;padding:14px 34px;border:1px solid #c9a35c;color:#fff;text-decoration:none;letter-spacing:.3em;font-size:11px;text-transform:uppercase;background:rgba(0,0,0,.15)}
+section{padding:16vh 6vw}.center{text-align:center;max-width:900px;margin:auto}
+h2{font-size:clamp(42px,7vw,92px);line-height:1.02;margin:18px 0}
+.lead{font-size:18px;line-height:1.9;font-weight:300;max-width:680px;margin:auto}
+.gold{color:#b08a45}.num{letter-spacing:.35em;font-size:11px;text-transform:uppercase;color:#b08a45}
+.canwrap{background:linear-gradient(180deg,#f7f1e8,#efe0cd);text-align:center;position:relative}
+#can{width:min(92vw,760px);height:min(78vh,680px);margin:auto;display:block;touch-action:pan-y}
+.flavours{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:50px auto 0}
+.flavours div{padding:34px 22px;border:1px solid #d8c3a5;background:#fffaf2}
+.flavours h3{font-size:34px}.flavours p{font-weight:300;line-height:1.7}
+.img{height:92vh;background-size:cover;background-position:center;background-attachment:fixed;display:flex;align-items:flex-end;padding:8vh 6vw;color:#fff}
+.img h2{text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6vw;max-width:1200px;margin:auto}
+.cols h3{font-size:38px;margin:12px 0}.cols p{font-weight:300;line-height:1.85}
+.roman{font-family:"Cormorant Garamond",serif;font-size:28px;color:#b08a45}
+footer{background:#1c140d;color:#f3e7d3;text-align:center;padding:16vh 6vw}
+footer .big{font-size:clamp(56px,12vw,160px);letter-spacing:.1em;line-height:1}
+.reveal{opacity:0;transform:translateY(40px);transition:1.1s ease}.reveal.on{opacity:1;transform:none}
+@media(max-width:700px){.flavours,.cols{grid-template-columns:1fr}.img{background-attachment:scroll;height:78vh}nav a{display:none}}
+</style></head><body>
+<nav><span class="brand">VELORA</span><a href="#can-section">The Can</a><a href="#celebration">Celebration</a><a href="#inquire">Inquire</a></nav>
+<header class="hero"><video autoplay muted loop playsinline poster="assets/hero1.webp"><source src="assets/hero.mp4" type="video/mp4"></video>
+<div class="in"><div class="eyebrow">Luxury sparkling celebration drink</div><h1>VELORA</h1><p>Extraordinary celebrations. Timeless elegance.</p><a class="btn" href="#can-section">Enter the Maison</a></div></header>
+
+<section class="center reveal"><div class="num">A note from the Maison</div><h2>Beyond the <em class="gold">Expected</em></h2>
+<p class="lead">Some celebrations transcend the occasion itself. A sense of theatre, an instinct for beauty, a touch of magnificence — poured ice-cold, in ivory and champagne gold. This is the world of VELORA.</p></section>
+
+<section class="canwrap" id="can-section"><div class="num">01 / The art of celebration</div><h2>Scroll the can.<br><em class="gold">Crack it open.</em></h2>
+<canvas id="can"></canvas><p class="lead">Drag to turn it. Scroll — it journeys with you.</p>
+<div class="flavours">
+<div><h3>Ivory Peach</h3><p>White peach, orange blossom, a whisper of vanilla.</p></div>
+<div><h3>Blush Berry</h3><p>Strawberry, raspberry, rose — the signature pour.</p></div>
+<div><h3>Champagne Gold</h3><p>Golden apple, elderflower, fine sparkling finish.</p></div></div></section>
+
+<div class="img" style="background-image:url(assets/table.webp)"><div><div class="eyebrow">Italy · France · Spain</div><h2>A world apart.<br>Entirely yours.</h2></div></div>
+
+<section id="celebration"><div class="center reveal"><div class="num">02 / The art of distinction</div><h2>Elegance with character.<br><em class="gold">A personal signature.</em></h2></div>
+<div class="cols" style="margin-top:8vh">
+<div class="reveal"><div class="roman">I</div><h3>The vision</h3><p>From a Parisian palace to a Tuscan villa, every setting inspires a different vision. VELORA is composed for the room it enters.</p></div>
+<div class="reveal"><div class="roman">II</div><h3>The celebration</h3><p>A ceremony above Lake Como. A candlelit dinner in Provence. One cold can, opened at exactly the right moment.</p></div>
+<div class="reveal"><div class="roman">III</div><h3>The experience</h3><p>True luxury lies in the effortless. Nothing left to chance. Everything beautifully considered.</p></div></div></section>
+
+<div class="img" style="background-image:url(assets/riviera.webp)"><div><div class="eyebrow">Golden hours</div><h2>Some places<br>stay with you.</h2></div></div>
+
+<footer id="inquire"><div class="eyebrow">Your story begins with a feeling</div><h2 class="serif" style="font-style:italic">Imagine the extraordinary</h2>
+<div class="big serif">VELORA</div><p class="lead">A place. An atmosphere. The people you love.<br>Together, we create something entirely yours.</p>
+<a class="btn" href="https://wa.me/" target="_blank" rel="noopener">Inquire</a>
+<p style="margin-top:8vh;opacity:.6;font-size:12px;letter-spacing:.25em">© 2026 VELORA MAISON · THE ART OF CELEBRATING</p></footer>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const cv=document.getElementById('can'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,.4,9);
+sc.add(new THREE.AmbientLight(0xfff2df,1.5));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,6,6);sc.add(key);
+const rim=new THREE.DirectionalLight(0xc9a35c,1.6);rim.position.set(-6,2,-4);sc.add(rim);
+// can label drawn in code — brand lives here
+function label(){const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,0,1024);g.addColorStop(0,'#fbf5ea');g.addColorStop(.55,'#f3e3cb');g.addColorStop(1,'#e7cda6');x.fillStyle=g;x.fillRect(0,0,2048,1024);
+x.fillStyle='#b08a45';x.fillRect(0,120,2048,6);x.fillRect(0,898,2048,6);
+x.textAlign='center';x.fillStyle='#2b2118';
+for(const cx of [512,1536]){x.font='300 54px Jost,sans-serif';x.fillText('M A I S O N',cx,250);
+x.font='400 210px "Cormorant Garamond",serif';x.fillText('VELORA',cx,520);
+x.font='italic 64px "Cormorant Garamond",serif';x.fillStyle='#b08a45';x.fillText('the art of celebrating',cx,630);
+x.fillStyle='#2b2118';x.font='300 44px Jost,sans-serif';x.fillText('BLUSH BERRY · SPARKLING',cx,740);
+x.font='300 36px Jost,sans-serif';x.fillText('ZERO SUGAR · ICE-COLD',cx,810);}
+const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const pts=[];const prof=[[0,-2.2],[.92,-2.2],[1.02,-2.05],[1.05,-1.6],[1.05,1.55],[.98,1.95],[.78,2.18],[.72,2.28],[.72,2.38],[0,2.38]];
+for(const p of prof)pts.push(new THREE.Vector2(p[0],p[1]));
+const can=new THREE.Mesh(new THREE.LatheGeometry(pts,128),new THREE.MeshPhysicalMaterial({map:label(),metalness:.55,roughness:.28,clearcoat:.7}));
+const top=new THREE.Mesh(new THREE.CylinderGeometry(.7,.72,.07,96),new THREE.MeshStandardMaterial({color:0xd9c49a,metalness:.95,roughness:.25}));
+top.position.y=2.4;const grp=new THREE.Group();grp.add(can,top);sc.add(grp);
+let drag=false,px=0,vel=.006,rot=0;
+cv.addEventListener('pointerdown',e=>{drag=true;px=e.clientX});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag){vel=(e.clientX-px)*.0006;rot+=(e.clientX-px)*.01;px=e.clientX}});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(function loop(t){requestAnimationFrame(loop);const s=scrollY;
+if(!drag){rot+=vel;vel+=(0.006-vel)*.02}
+grp.rotation.y=rot+s*.0012;grp.position.y=Math.sin(t*.001)*.12;
+grp.rotation.z=Math.sin(s*.0006)*.06;ren.render(sc,cam)})(0);
+</script></body></html>
