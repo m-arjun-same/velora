@@ -89,27 +89,40 @@ footer .big{font-size:clamp(56px,12vw,160px);letter-spacing:.1em;line-height:1}
 import * as THREE from 'three';
 const cv=document.getElementById('can'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 ren.setPixelRatio(Math.min(devicePixelRatio,2));
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,.4,9);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,.2,10.5);
 sc.add(new THREE.AmbientLight(0xfff2df,1.5));
 const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,6,6);sc.add(key);
 const rim=new THREE.DirectionalLight(0xc9a35c,1.6);rim.position.set(-6,2,-4);sc.add(rim);
 // can label drawn in code — brand lives here
-const FLAV=[['#fbf5ea','#f3e3cb','#e7cda6','IVORY PEACH'],['#fdf0f2','#f6d3da','#e8a7b8','BLUSH BERRY'],['#fdf6e0','#f3dfae','#dfc078','CHAMPAGNE GOLD']];let curFlav=-1;
-function label(f=1){const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');
-const g=x.createLinearGradient(0,0,0,1024);g.addColorStop(0,FLAV[f][0]);g.addColorStop(.55,FLAV[f][1]);g.addColorStop(1,FLAV[f][2]);x.fillStyle=g;x.fillRect(0,0,2048,1024);
-x.fillStyle='#b08a45';x.fillRect(0,120,2048,6);x.fillRect(0,898,2048,6);
-x.textAlign='center';x.fillStyle='#2b2118';
-for(const cx of [512,1536]){x.font='300 54px Jost,sans-serif';x.fillText('M A I S O N',cx,250);
-x.font='400 210px "Cormorant Garamond",serif';x.fillText('VELORA',cx,520);
-x.font='italic 64px "Cormorant Garamond",serif';x.fillStyle='#b08a45';x.fillText('the art of celebrating',cx,630);
-x.fillStyle='#2b2118';x.font='300 44px Jost,sans-serif';x.fillText(FLAV[f][3]+' · SPARKLING',cx,740);
-x.font='300 36px Jost,sans-serif';x.fillText('ZERO SUGAR · ICE-COLD',cx,810);}
+const FLAV=[{base:'#f4ead8',band:'#b08a45',check:'#f4ead8',ink:'#2b2118',name:'Ivory Peach'},{base:'#e8a7b8',band:'#fbf5ea',check:'#e8a7b8',ink:'#4a1420',name:'Blush Berry'},{base:'#c9a35c',band:'#2b2118',check:'#c9a35c',ink:'#fff7ea',name:'Champagne Gold'}];let curFlav=-1;
+function label(f=1){const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d'),F=FLAV[f];
+x.fillStyle=F.base;x.fillRect(0,0,2048,1024);
+x.fillStyle=F.band;x.fillRect(0,96,2048,3);x.fillRect(0,108,2048,1.5);x.fillRect(0,954,2048,3);
+// diagonal check band like Ember
+x.save();x.translate(1024,532);x.rotate(-Math.PI*.31);x.fillStyle=F.band;x.fillRect(-750,-138,1500,276);
+x.fillStyle=F.check;for(let t=-9;t<9;t++)for(let n=0;n<3;n++)if((t+n)%2==0)x.fillRect(t*92,-138+n*92,92,92);
+x.fillStyle=F.band;x.fillRect(-750,-152,1500,4);x.fillRect(-750,148,1500,4);x.restore();
+// giant vertical brand name like Ember
+x.save();x.translate(348,543);x.rotate(-Math.PI/2);x.fillStyle=F.ink;x.textAlign='center';x.textBaseline='middle';
+x.font='900 290px "Cormorant Garamond",serif';x.fillText('VELORA',0,0);x.restore();
+// small horizontal brand + flavour
+x.fillStyle=F.ink;x.textAlign='center';x.font='900 92px "Cormorant Garamond",serif';x.fillText('VELORA',802,222);
+x.font='500 26px Jost,sans-serif';x.fillText('S P A R K L I N G   C E L E B R A T I O N',802,300);
+x.font='italic 600 54px "Cormorant Garamond",serif';x.fillText(F.name,1274,916);
+x.font='500 22px Jost,sans-serif';x.fillText('12 FL OZ (355 mL)',1274,848);
+// back panel
+x.textAlign='left';x.font='600 34px "Cormorant Garamond",serif';x.fillText('Ice cold. Crack it open.',1490,230);
+x.font='500 22px Jost,sans-serif';['REAL FRUIT','0 G SUGAR · 10 CALORIES','FINE BUBBLES','SERVE ICE-COLD'].forEach((t,n)=>x.fillText(t,1490,300+n*40));
+x.strokeStyle=F.ink;x.lineWidth=3;x.strokeRect(1490,490,420,250);
+x.font='700 26px Jost,sans-serif';x.fillText('NUTRITION FACTS',1508,530);x.fillRect(1508,548,384,6);
+x.font='500 20px Jost,sans-serif';[['Calories','10'],['Total Sugars','0g'],['Sodium','120mg'],['Potassium','90mg']].forEach((r,i)=>{x.fillText(r[0],1508,586+i*30);x.textAlign='right';x.fillText(r[1],1892,586+i*30);x.textAlign='left'});
 const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
-const pts=[];const prof=[[0,-2.2],[.92,-2.2],[1.02,-2.05],[1.05,-1.6],[1.05,1.55],[.98,1.95],[.78,2.18],[.72,2.28],[.72,2.38],[0,2.38]];
-for(const p of prof)pts.push(new THREE.Vector2(p[0],p[1]));
-const can=new THREE.Mesh(new THREE.LatheGeometry(pts,128),new THREE.MeshPhysicalMaterial({map:label(),metalness:.55,roughness:.28,clearcoat:.7}));
-const top=new THREE.Mesh(new THREE.CylinderGeometry(.7,.72,.07,96),new THREE.MeshStandardMaterial({color:0xd9c49a,metalness:.95,roughness:.25}));
-top.position.y=2.4;const grp=new THREE.Group();grp.add(can,top);sc.add(grp);
+const gold=new THREE.MeshStandardMaterial({color:0xd9c49a,metalness:.95,roughness:.28});
+const can=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.02,3.5,128,1,true),new THREE.MeshPhysicalMaterial({map:label(),metalness:.35,roughness:.32,clearcoat:.6}));
+const shoulder=new THREE.Mesh(new THREE.CylinderGeometry(.72,1.02,.42,128,1,true),gold);shoulder.position.y=1.96;
+const bottom=new THREE.Mesh(new THREE.CylinderGeometry(1.02,.9,.22,128,1,true),gold);bottom.position.y=-1.86;
+const top=new THREE.Mesh(new THREE.CylinderGeometry(.7,.72,.07,96),gold);top.position.y=2.2;
+const grp=new THREE.Group();grp.add(can,shoulder,bottom,top);grp.scale.setScalar(.82);sc.add(grp);
 const bub=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:0}));
 {const p=new Float32Array(300*3);for(let i=0;i<300;i++){p[i*3]=(Math.random()-.5)*1.2;p[i*3+1]=2.4+Math.random()*2.4;p[i*3+2]=(Math.random()-.5)*1.2}
 bub.geometry.setAttribute('position',new THREE.BufferAttribute(p,3));}grp.add(bub);
@@ -135,7 +148,7 @@ grp.rotation.y=rot+prog*Math.PI*6;
 grp.position.y=Math.sin(t*.001)*.1;
 grp.rotation.z=Math.sin(prog*Math.PI*4)*.08;
 const crack=Math.min(1,Math.max(0,(prog-.86)/.1));
-top.position.y=2.4+crack*.55;top.rotation.z=crack*.7;
+top.position.y=2.2+crack*.55;top.rotation.z=crack*.7;
 bub.material.opacity=crack*.9;bub.position.y=crack*.4;
 ren.render(sc,cam)})(0);
 new IntersectionObserver((e)=>{if(e[0].isIntersecting){document.getElementById('letters').classList.add('on');
