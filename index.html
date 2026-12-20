@@ -77,7 +77,9 @@ footer .big{font-size:clamp(56px,12vw,160px);letter-spacing:.1em;line-height:1}
 <div class="reveal"><div class="roman">II</div><h3>The sparkle</h3><p>Fine, champagne-style bubbles. Zero sugar, natural caffeine, ice-cold from the first crack of the can.</p></div>
 <div class="reveal"><div class="roman">III</div><h3>The moment</h3><p>Golden hour, a long table, people you love. VELORA is the drink you open when the day turns beautiful.</p></div></div></section>
 
-<div class="img" style="background-image:url(assets/trio.webp)"><div><div class="eyebrow">Ivory Peach · Blush Berry · Champagne Gold</div><h2>Build your<br>pack.</h2></div></div>
+<section class="canwrap" style="padding-bottom:6vh"><div class="num">Build your pack</div><h2>Three flavours.<br><em class="gold">Three cans.</em></h2>
+<canvas id="trio" style="width:min(96vw,1000px);height:min(70vh,560px);display:block;margin:auto"></canvas>
+<p class="lead">Ivory Peach · Blush Berry · Champagne Gold — drag to turn the pack.</p></section>
 
 <footer id="inquire"><div class="eyebrow">Your next celebration begins here</div><h2 class="serif" style="font-style:italic">Taste the extraordinary</h2>
 <div class="big serif">VELORA</div><p class="lead">Real fruit. Fine bubbles. Zero sugar.<br>Order a pack, serve ice-cold.</p>
@@ -151,6 +153,28 @@ const crack=Math.min(1,Math.max(0,(prog-.86)/.1));
 top.position.y=2.2+crack*.55;top.rotation.z=crack*.7;
 bub.material.opacity=crack*.9;bub.position.y=crack*.4;
 ren.render(sc,cam)})(0);
+// three real cans, three colours
+const tc=document.getElementById('trio'),tr=new THREE.WebGLRenderer({canvas:tc,antialias:true,alpha:true});
+tr.setPixelRatio(Math.min(devicePixelRatio,2));
+const ts=new THREE.Scene(),tcm=new THREE.PerspectiveCamera(35,1.8,.1,50);tcm.position.set(0,.3,11);
+ts.add(new THREE.AmbientLight(0xfff2df,1.5));
+const tk=new THREE.DirectionalLight(0xffffff,2.4);tk.position.set(4,6,6);ts.add(tk);
+const pack=new THREE.Group();ts.add(pack);
+for(let i=0;i<3;i++){const g=new THREE.Group();
+const b=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.02,3.5,128,1,true),new THREE.MeshPhysicalMaterial({map:label(i),metalness:.35,roughness:.32,clearcoat:.6}));
+const sh=new THREE.Mesh(new THREE.CylinderGeometry(.72,1.02,.42,128,1,true),gold);sh.position.y=1.96;
+const tp=new THREE.Mesh(new THREE.CylinderGeometry(.7,.72,.07,96),gold);tp.position.y=2.2;
+const bt=new THREE.Mesh(new THREE.CylinderGeometry(1.02,.9,.22,128,1,true),gold);bt.position.y=-1.86;
+g.add(b,sh,tp,bt);g.position.x=(i-1)*2.7;g.rotation.y=[-.5,0,.5][i];pack.add(g);}
+let tdrag=false,tpx=0,trot=0;
+tc.addEventListener('pointerdown',e=>{tdrag=true;tpx=e.clientX});
+addEventListener('pointerup',()=>tdrag=false);
+addEventListener('pointermove',e=>{if(tdrag){trot+=(e.clientX-tpx)*.008;tpx=e.clientX}});
+function tsize(){tr.setSize(tc.clientWidth,tc.clientHeight,false);tcm.aspect=tc.clientWidth/tc.clientHeight;tcm.updateProjectionMatrix()}
+addEventListener('resize',tsize);tsize();
+(function tloop(t){requestAnimationFrame(tloop);
+pack.children.forEach((g,i)=>{g.position.y=Math.sin(t*.0012+i*2)*.14;g.rotation.y=[-.5,0,.5][i]+trot+Math.sin(t*.0006+i)*.25});
+tr.render(ts,tcm)})(0);
 new IntersectionObserver((e)=>{if(e[0].isIntersecting){document.getElementById('letters').classList.add('on');
 document.querySelectorAll('#letters span').forEach((sp,i)=>sp.style.transitionDelay=(i*.09)+'s')}},{threshold:.4}).observe(document.getElementById('letters'));
 </script></body></html>
