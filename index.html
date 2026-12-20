@@ -69,7 +69,10 @@ footer .big{font-size:clamp(56px,12vw,160px);letter-spacing:.1em;line-height:1}
 <div><h3>Blush Berry</h3><p>Strawberry, raspberry, rose — the signature pour.</p></div>
 <div><h3>Champagne Gold</h3><p>Golden apple, elderflower, fine sparkling finish.</p></div></div></section>
 
-<div class="img" style="background-image:url(assets/pour.webp)"><div><div class="eyebrow">Fine bubbles · Real fruit</div><h2>Poured slow.<br>Finished sparkling.</h2></div></div>
+<section class="canwrap" style="background:radial-gradient(ellipse at 50% 35%,#3a2417,#170d07 75%);color:#f3e7d3;padding-bottom:5vh">
+<div class="eyebrow">Fine bubbles · Real fruit</div><h2>Poured slow.<br><em class="gold">Finished sparkling.</em></h2>
+<canvas id="pour" style="width:min(96vw,1000px);height:min(72vh,580px);display:block;margin:auto"></canvas>
+<p class="lead">Real 3D pour — drag to orbit.</p></section>
 
 <section id="celebration"><div class="center reveal"><div class="num">02 / The art of distinction</div><h2>Three flavours.<br><em class="gold">One signature pour.</em></h2></div>
 <div class="cols" style="margin-top:8vh">
@@ -175,6 +178,72 @@ addEventListener('resize',tsize);tsize();
 (function tloop(t){requestAnimationFrame(tloop);
 pack.children.forEach((g,i)=>{g.position.y=Math.sin(t*.0012+i*2)*.14;g.rotation.y=[-.5,0,.5][i]+trot+Math.sin(t*.0006+i)*.25});
 tr.render(ts,tcm)})(0);
+
+// real 3D pour: bottle -> stream -> coupe, bubbles, berries, tray
+const pc=document.getElementById('pour'),pr=new THREE.WebGLRenderer({canvas:pc,antialias:true,alpha:true});
+pr.setPixelRatio(Math.min(devicePixelRatio,2));
+const ps=new THREE.Scene(),pcm=new THREE.PerspectiveCamera(34,1.8,.1,60);pcm.position.set(0,1.6,13);
+ps.add(new THREE.AmbientLight(0xffe8cc,.9));
+const pk=new THREE.DirectionalLight(0xffe2b0,2.6);pk.position.set(5,8,7);ps.add(pk);
+const pw=new THREE.PointLight(0xffb36b,60,30);pw.position.set(-5,3,4);ps.add(pw);
+const world=new THREE.Group();ps.add(world);
+const goldM=new THREE.MeshStandardMaterial({color:0xc9a35c,metalness:.95,roughness:.25});
+const glassM=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,transparent:true,opacity:.28,clearcoat:1,side:THREE.DoubleSide});
+// gold tray
+const tray=new THREE.Mesh(new THREE.CylinderGeometry(4.4,4.7,.18,96),goldM);tray.position.y=-2.7;world.add(tray);
+// coupe glass lathe
+const gp=[[0,-2.6],[1.15,-2.6],[1.2,-2.5],[.28,-2.35],[.16,-1.2],[.3,-.7],[1.9,-.45],[2.15,.35],[2.2,.95]].map(p=>new THREE.Vector2(p[0],p[1]));
+world.add(new THREE.Mesh(new THREE.LatheGeometry(gp,96),glassM));
+// liquid in coupe
+const liq=new THREE.Mesh(new THREE.CylinderGeometry(2.02,1.55,.75,96),new THREE.MeshPhysicalMaterial({color:0xe8a0a8,transparent:true,opacity:.82,roughness:.15,clearcoat:.6}));
+liq.position.y=.45;world.add(liq);
+// bubbles rising in liquid
+const nb=260,bpos=new Float32Array(nb*3);
+for(let i=0;i<nb;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*1.8;bpos[i*3]=Math.cos(a)*r;bpos[i*3+1]=Math.random()*.8;bpos[i*3+2]=Math.sin(a)*r}
+const bgeo=new THREE.BufferGeometry();bgeo.setAttribute('position',new THREE.BufferAttribute(bpos,3));
+const bubbles=new THREE.Points(bgeo,new THREE.PointsMaterial({color:0xffffff,size:.055,transparent:true,opacity:.9}));bubbles.position.y=.1;world.add(bubbles);
+// bottle tilted, neck over glass
+const bottle=new THREE.Group();
+const bp=[[0,-2.6],[1.05,-2.6],[1.1,-.6],[1.0,1.1],[.42,2.1],[.36,3.1],[.44,3.25],[.44,3.45],[0,3.45]].map(p=>new THREE.Vector2(p[0],p[1]));
+bottle.add(new THREE.Mesh(new THREE.LatheGeometry(bp,96),new THREE.MeshPhysicalMaterial({color:0x1d130b,roughness:.18,clearcoat:.9})));
+const foil=new THREE.Mesh(new THREE.CylinderGeometry(.46,.62,1.5,64,1,true),goldM);foil.position.y=2.75;bottle.add(foil);
+bottle.position.set(-3.4,3.6,0);bottle.rotation.z=2.25;world.add(bottle);
+// pour stream: curved tube from bottle mouth to liquid
+const mouth=new THREE.Vector3(-.55,3.05,0);
+const curve=new THREE.QuadraticBezierCurve3(mouth,new THREE.Vector3(-.1,2.0,0),new THREE.Vector3(.05,.85,0));
+const stream=new THREE.Mesh(new THREE.TubeGeometry(curve,40,.075,12),new THREE.MeshPhysicalMaterial({color:0xf6c9cd,transparent:true,opacity:.75,roughness:.1,clearcoat:1}));
+world.add(stream);
+// splash droplets at impact
+const ns=140,spos=new Float32Array(ns*3);
+for(let i=0;i<ns;i++){spos[i*3]=Math.random()*.9-.45;spos[i*3+1]=.85+Math.random()*.7;spos[i*3+2]=Math.random()*.9-.45}
+const sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(spos,3));
+const splash=new THREE.Points(sgeo,new THREE.PointsMaterial({color:0xffe9ec,size:.06,transparent:true,opacity:.95}));world.add(splash);
+// raspberries on rim + tray
+function berry(x,y,z,s=1){const g=new THREE.Group();const m=new THREE.MeshPhysicalMaterial({color:0xc2183f,roughness:.35,clearcoat:.7});
+for(let i=0;i<22;i++){const a=i*2.4,r=.16*(1-(i%5)*.12);const d=new THREE.Mesh(new THREE.SphereGeometry(.11,16,16),m);
+d.position.set(Math.cos(a)*r,(i%5)*.13,Math.sin(a)*r);g.add(d)}
+g.position.set(x,y,z);g.scale.setScalar(s);world.add(g);return g}
+berry(1.95,1.0,.5,1.15);berry(-2.9,-2.55,1.6,1.3);berry(3.1,-2.55,1.4,1.2);berry(2.2,-2.55,2.3,1);
+// candle glow left
+const candle=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,2.4,32),new THREE.MeshStandardMaterial({color:0xf7ead2,roughness:.6}));
+candle.position.set(-4.3,-1.4,-1.2);world.add(candle);
+const flame=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshBasicMaterial({color:0xffc46b}));
+flame.scale.y=1.9;flame.position.set(-4.3,0,-1.2);world.add(flame);
+let pdrag=false,ppx=0,prot=0;
+pc.addEventListener('pointerdown',e=>{pdrag=true;ppx=e.clientX});
+addEventListener('pointerup',()=>pdrag=false);
+addEventListener('pointermove',e=>{if(pdrag){prot+=(e.clientX-ppx)*.008;ppx=e.clientX}});
+function psize(){pr.setSize(pc.clientWidth,pc.clientHeight,false);pcm.aspect=pc.clientWidth/pc.clientHeight;pcm.updateProjectionMatrix()}
+addEventListener('resize',psize);psize();
+(function ploop(t){requestAnimationFrame(ploop);
+world.rotation.y=prot+Math.sin(t*.0004)*.18;
+bottle.rotation.z=2.25+Math.sin(t*.0011)*.035;
+stream.scale.x=stream.scale.z=1+Math.sin(t*.02)*.14;
+const pa=bgeo.attributes.position;for(let i=0;i<nb;i++){let y=pa.getY(i)+.006;if(y>.85)y=0;pa.setY(i,y)}pa.needsUpdate=true;
+const sa=sgeo.attributes.position;for(let i=0;i<ns;i++){let y=sa.getY(i)+.012;if(y>1.6)y=.85;sa.setY(i,y)}sa.needsUpdate=true;
+flame.scale.x=flame.scale.z=1+Math.sin(t*.02)*.18;pw.intensity=55+Math.sin(t*.017)*10;
+pr.render(ps,pcm)})(0);
+
 new IntersectionObserver((e)=>{if(e[0].isIntersecting){document.getElementById('letters').classList.add('on');
 document.querySelectorAll('#letters span').forEach((sp,i)=>sp.style.transitionDelay=(i*.09)+'s')}},{threshold:.4}).observe(document.getElementById('letters'));
 </script></body></html>
